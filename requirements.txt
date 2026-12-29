@@ -1,0 +1,35 @@
+# DISSECT: AI-Driven Malware Deobfuscation and Semantic Reconstruction
+# Dependency Manifest with Tested Version Constraints
+
+# Core Web & API Framework
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.0.0
+httpx>=0.27.0
+
+# Deep Learning & Natural Language Processing
+torch>=2.2.0
+transformers>=4.40.0
+tokenizers>=0.19.0
+
+# Scientific Computing & Calibration
+scikit-learn>=1.4.0
+numpy>=1.26.0
+sacrebleu>=2.4.0
+
+# File System Monitoring & Utilities
+watchdog>=4.0.0
+
+# Reporting & Export
+reportlab>=4.0.0
+
+# Testing & Reproducibility
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+anyio>=4.0.0
+
+PyYAML>=6.0
+
+networkx>=3
+python-multipart>=0.0.20

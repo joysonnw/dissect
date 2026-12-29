@@ -1,0 +1,91 @@
+# Central Configuration for DISSECT
+# AI-Driven Static Malware Deobfuscation and Semantic Reconstruction System
+
+system:
+  name: "DISSECT"
+  version: "1.0.0"
+  description: "AI-Driven Static Malware Deobfuscation and Semantic Reconstruction System"
+  seed: 42
+  environment: "development"
+
+hardware:
+  device: "auto"  # "cuda", "cpu", or "mps"
+  num_workers: 2
+  mixed_precision: false  # fp16/bf16 on cuda
+  gradient_checkpointing: false
+
+security:
+  max_source_bytes: 512000  # 500 KB limit per file
+  allow_execution: false    # STRICT: Never execute uploaded code
+  allowed_extensions:
+    - ".py"
+    - ".txt"
+  session_timeout_seconds: 3600
+
+dataset:
+  raw_dir: "dataset/raw"
+  processed_dir: "dataset/processed"
+  train_dir: "dataset/train"
+  validation_dir: "dataset/validation"
+  test_dir: "dataset/test"
+  metadata_file: "dataset/metadata/dataset_manifest.jsonl"
+  total_programs: 100
+  splits:
+    train_programs: ["P001", "P070"]      # 70% of base programs
+    validation_programs: ["P071", "P085"] # 15% of base programs
+    test_programs: ["P086", "P100"]       # 15% of base programs
+  obfuscation_methods:
+    - "ast_transform"
+    - "tokenize_transform"
+    - "custom_flattening"
+    - "pyarmor_simulation"
+
+model:
+  base_model: "Salesforce/codet5p-220m"
+  fallback_to_rule_engine: true
+  max_source_length: 512
+  max_target_length: 512
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  epochs: 3
+  early_stopping_patience: 3
+
+inference:
+  deterministic: true
+  temperature: 0.0
+  num_beams: 3
+  max_output_tokens: 512
+  length_penalty: 1.0
+  max_repair_iterations: 3
+
+ablation:
+  configurations:
+    - id: "config_a"
+      name: "Transformer Only"
+      include_ast: false
+      include_cfg: false
+      include_detector: false
+    - id: "config_b"
+      name: "Transformer + AST"
+      include_ast: true
+      include_cfg: false
+      include_detector: false
+    - id: "config_c"
+      name: "Transformer + CFG"
+      include_ast: false
+      include_cfg: true
+      include_detector: false
+    - id: "config_d"
+      name: "Transformer + AST + CFG"
+      include_ast: true
+      include_cfg: true
+      include_detector: false
+    - id: "config_e"
+      name: "Full Proposed Pipeline"
+      include_ast: true
+      include_cfg: true
+      include_detector: true
+      enable_repair: true
